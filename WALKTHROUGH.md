@@ -1,4 +1,4 @@
-## How to create your own API - walkthrough
+## How to create your own API
 
 ### Steps
 #### SCRAPING
@@ -95,6 +95,70 @@ fs.writeFile('snippet.txt', myData, function(){
 
 #### Serving an endpoint
 
+* Web applications can be separated by *endpoints*, which will allow you to categorize your content and only serve what is relevant to the person who requests it.
+* Endpoints follow the format *protocol://address:port/endpoint*. So the endpoint to serve the About section of say, my website, would be *https://pierredepaz.net/about*
+* All you need to do to create an endpoint is to write some code in your server script that will respond something if a user asks for that specific endpoint. The code for the above example of serving the *About* page on a website would look like this.
+```
+app.get('/about', function(request, response, error){
+    response.serveFile(__dirname + '/about.html');
+});
+```
+* However, you can respond with any type of data, such as JSON! In that case, it would look like this:
+```
+app.get('/data', function(request, response, error){
+        console.log('requested the /data endpoint');
+
+        var myJSON = {
+                'hello': 'darkness',
+                'my': 'old friend'
+        };
+
+        response.json(myJSON);
+});
+```
+* For a working example, you can take a look at [this script](https://github.com/pierredepaz/diy-api/blob/master/03_serving/a_simple_serve.js).
+
 #### Parsing a request
 
+* One of the strong points of APIs is that we don't know exactly what the user wants, but we want to be able to serve them that. To do that, we can look for specific keywords in the endpoint requested, and use those as filters.
+* These keywords are called **queries**, and they always have a *field* and a *value*. So if the user requests `http://mywebsite.com/data?name=pierre&last=depaz`, the `request.query` element in our server code will be:
+```
+{
+    'name':'pierre',
+    'last':'depaz'
+}
+```
+* So if we can both serve JSON data and see what the user is asking for, we can process their request in order to only give them what they need.
+
 #### Sending back the appropriate data
+
+* If we look at the queries for a particular endpoint, we can send only the data that the user needs. Let's say we have some data about the 5 largest companies by revenue:
+```
+var data = {
+    companies: [
+        {
+            'name':'Wal-Mart',
+            'country':'USA',
+            'revenue':'485870'
+        },{
+            'name':'State Grid',
+            'country':'CH',
+            'revenue':'329601'
+        },{
+            'name':'China National Petroleum',
+            'country':'CH',
+            'revenue':'299271'
+        },{
+            'name':'Sinopec Group',
+            'country':'CH',
+            'revenue':'294344'
+        },{
+            'name':'Royal Dutch Shell',
+            'country':'UK/NE',
+            'revenue':'272156'
+        }
+    ]
+};
+```
+* Then, if our user only wants to see data related to a specific country, she can request that specific endpoint: `http://mywebsite/data?country=CH`.
+* To see a working example, take a look at [this script](https://github.com/pierredepaz/diy-api/blob/master/03_serving/c_filtering_requests.js).
