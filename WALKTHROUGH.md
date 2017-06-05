@@ -42,3 +42,59 @@
 * We can then ask our script to request a web page, in order to then go through it and extract the elements we want. You can find that code [here](https://github.com/pierredepaz/diy-api/blob/master/01_scraping/c_basic_fetcher.js).
 
 #### Parsing a webpage
+
+* Now that we can request a webpage, we need to *parse* it; that is, we need to load the HTML, make sense of it, and only extract the content that we want. To do that, we start by installing [cheerio](https://www.npmjs.org/package/cheerio) by typing `npm install cheerio`
+* **Inside the callback function for our request**, we load the *body* that we get back into cheerio. We can then ask to get the content inside any HTML element, by tag name, by class, or by id.
+* For example, we can inspect a webpage by opening the web console (`Window > Developer > Developer Tools` on Chrome), look for the particular class of the item that we're interested in and specify that to `cheerio`. If our page includes something like that `<span class="name">Erik Prince</span>`, in order to extract that data, we would need to write:
+```
+var $ = cheerio.load(body);
+var name = $('.name').text();
+```
+* To see what that looks like for the [NYU Board of Trustees page](https://www.nyu.edu/about/leadership-university-administration/board-of-trustees.html), look at [this example](https://github.com/pierredepaz/diy-api/blob/master/01_scraping/d_basic_parser.js)
+***
+### SAVING
+
+#### Introducing JSON
+
+* JSON stands for JavaScript Object Notation, and is a very convenient way to save data. A typical object would look like this:
+```
+var person = {
+    'first_name': 'Pierre',
+    'last_name': 'Depaz',
+    'nationalities' : ['FRA', USA']
+};
+
+console.log(person.first_name); //outputs 'Pierre'
+console.log(person.nationalities); //outputs '['FRA', 'USA']'
+console.log(person.nationalities[1]); //outputs 'USA'
+```
+
+#### Writing to a file
+
+* If we want to make our data more permanent, we need to write that data to an external file -in our case a file ending in `.json`.
+* In order to do that, we must first include a package that allows us to access the filesystem. That package is called `fs`, and we don't need to install it through npm, it already comes with Node.
+* `fs` has a function called `writeFile(*path*, *data*, *callback*)` which writes (1) to a file (that's the path you need to provide, something like `data/results.json`), (2) some data (that's the data we want to save, and it needs to be of type `string`, not JSON, or HTML, or numbers, or images.
+```
+var fs = require('fs');
+var myData = 'lorem ipsum and so on';
+fs.writeFile('snippet.txt', myData, function(){
+    console.log('successfully written to file!');
+});
+```
+* If you run the above code, **and assuming you already have a file called *snippet.txt***, then you should find the sentence `lorem ipsum and so on` written inside `snippet.txt`, inside the same folder as your script. You can take a look at [this script](https://github.com/pierredepaz/diy-api/blob/master/02_saving/c_writing_to_file.js) for a working example.
+
+
+#### Appending to a file
+
+* The problem is that `fs.writeFile()` always re-writes the whole file. In order to avoid that we need to (1) read the existing file, (2) add our content to that file, and (3) write the updated content to the same file.
+* To look at a working example, take a look at [this script](https://github.com/pierredepaz/diy-api/blob/master/02_saving/d_appending_to_file.js).
+
+***
+
+### SERVING
+
+#### Serving an endpoint
+
+#### Parsing a request
+
+#### Sending back the appropriate data
