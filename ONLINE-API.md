@@ -14,26 +14,172 @@
 
 ### Serving a webpage
 
-#### types of responses
+* Express, the framework we are using, allows us to send back some content to the user by using the `response` object. So far we've only look at `response.send()`, which allows us to just send text back, and `response.json()`, which allows us to send back some JSON data. If we were really crazy, we could write all of our HTML code through `response.send('<html>......</html>')`, but thankfully Express provides us with an easier function to send a file.
 
-#### serving a webpage manually
+* To send back a specific webpage, we can use `response.sendFile(__dirname + "/file.html");`. Whatever our file is, we are now sending it back, as long as this file is in the same directory as our server script. You can look at [this example](https://github.com/pierredepaz/diy-api/blob/master/01_scraping/b_basic_server.js), from line 21 to 24.
 
-#### serving a directory
+* We then notice two things. The first one is `__dirname` that we have to append before the file name. This tells Express in which folder to look. The second is that, if we serve additional files (such as, say, a `.jpg` or a `.css` file), these won't be served along. `response.sendFile()` only sends one file back. To solve that, we need to explicitly tell Express which folder to use. The convention in web development is to put all of your content inside a folder called `public` and include at least one file called `index.html`.
+
+* In order to tell Express that we have that folder, we need to add the following line:
+```
+app.use(express.static(__dirname + '/public'));
+```
+
+* Now, Express will know that, by default, it should look in the public folder for any kind of content requested. We don't even need to say explicitly what file to send back, as long as the user knows it! For example, if there is a file called `against-copyright.html` and the user goes to `mywebsite.com/against-copyright.html`, we don't have to write some code that would explicitly tell express to send it back (something like `response.sendFile(__dirname + "/public/against-copyright.html");`).
+
+* Since our `public` folder is now set up, we just have to add whatever we want to that folder and that content will be automatically served!
 
 ***
 
-### Digital Ocean
+### Webhosting
 
+* Webhosting basically consists in renting out server space from some company (in which server space means 'an empty computer connected to the internet somewhere'. In our case, we will rent a server from Digital Ocean. Go to [Digital Ocean](https://digitalocean.com). Once you've logged in, on the top right, click `Create Droplet`.
+
+![Create a new droplet](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/droplet-1-create.png)  
+<br>
+<br>
+<br>
+
+* **CHOOSE AN IMAGE** - On the following page, select Ubuntu as a disk image. This is the Operating System which will run on your machine.
+
+![Choose an image](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/droplet-2-image.png)  
+<br>
+<br>
+<br>
+
+* **CHOOSE AN APP** - Click on 'One-Click Apps', just above the disk images. On the one click apps, select "Node 4.4.5". This is the framework that will be installed on our machine (the equivalent of downloading the Node executable the way we did it on our computers).
+
+![Choose an app](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/droplet-3-app.png)  
+<br>
+<br>
+<br>
+
+* **CHOOSE A SIZE** - Click on the payment plan you wish to use. The cheapest is more than enough, and will be covered for 10 months by the [GitHub student developer pack](https://education.github.com/pack).
+
+![Choose a size](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/droplet-4-size.png)  
+<br>
+<br>
+<br>
+
+* **CHOOSE A DATACENTER REGION** - Click on the closest datacenter. We're choosing the datacenter that is closest to us so that our connection speed is the fastest.
+
+![Choose a datacenter region](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/droplet-5-region.png)  
+<br>
+<br>
+<br>
+
+* Finally, click on **Create** and your droplet will be created! You will receive an email from DigitalOcean with your server's IP address and your credentials. The next step is to log in to our fresh server and change our password.
 
 ***
 
 ### SSH
 
+#### for OSX/UNIX
 
+* Open the Terminal, by pressing `CMD+SPACE` and typing "Terminal".
+
+* On the first line, type `ssh root@XXX.XX.XX.XXX`, replacing all those Xes by your server's IP address, which you should have gotten in the email from Digital Ocean.
+
+![ssh into the server](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/logging-osx-1.png)
+<br>
+<br>
+
+
+* The first time you connect, a warning message will display. Type 'yes' and press Enter. This is your computer saying that it doesn't recognize that IP address and it might be a hack. We re-assure it that it's not a hack.
+
+![accept the new fingerprint](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/logging-osx-2.png)
+<br>
+<br>
+
+* Enter the password you received in your Digital Ocean e-mail (it's normal if no characters appear in the Terminal as you type, it is a standard security measure).
+
+* You are now remotely connected to your server! The last thing we need to do is to change that password. Enter the current password (the one from the Digital Ocean e-mail), then your new password.  
+  
+* **Make that password as elaborate as possible, using multiple words, numbers, uppercase and lowercase. These kind of servers are a prime target for hackers.**
+
+![ssh into the server](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/logging-osx-3.png)
+<br>
+<br>
+
+* Now that we have access to our server, we can start uploading our files!
+
+
+#### for Windows
+
+* Start by downloading the PuTTY client [here](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html). *PuTTY is a SSH and Telnet client which allows you to connect to remote machines using the SSH protocol.*
+
+* Select the first on the list, **putty.exe**.
+  
+* Once it is downloaded, open the .exe file (no installation needed)
+  
+* Enter the IP address of your droplet (specified in the Digital Ocean email) in the **Session tab**. Click **Open**.
+
+![Opening PuTTY](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/putty-1.png)
+<br>
+<br>
+
+* A warning should appear, stating that your computer does not know the remote server's fingerprint. Click Yes.
+When prompted `Login as: ` enter `root`. Then enter the password you have received in the Digital Ocean e-mail.
+  
+![Opening PuTTY](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/putty-2.png)
+<br>
+<br>
+
+* Once you've successfully logged in, you will be asked to choose a new password.
+**Make that password as elaborate as possible, using multiple words, numbers, uppercase and lowercase. These kind of servers are a prime target for hackers.**
+Once you've chosen your new password, you're successfully logged in!
+
+![Opening PuTTY](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/putty-3.png)
+<br>
+<br>
+
+
+* **The reason we have to go through PuTTY is that the Windows Command Line does not have a built-in command like `ssh` on OSX. However, the Windows 10 Anniversary update has made a Bash terminal available to Windows users, effectively allowing the use of `ssh` directly in a terminal-like window.**<br>
+
+* **If you do not want to go through PuTTY every time you want to connect to your server, follow [this guide](http://www.howtogeek.com/249966/how-to-install-and-use-the-linux-bash-shell-on-windows-10/) to install the Bash Shell on Windows 10! After installing the update, you will be able to connect using the steps listed in [Logging in to your server on OSX](#logging-in-to-our-server-on-osx).**
 ***
 
 ### FTP
 
+* Start by downloading [CyberDuck](https://cyberduck.io). CyberDuck is an FTP (File Transfer Protocol) client. It will allow us to upload and download files to our newly created droplet.
+
+* Once CyberDuck is downloaded, install it (Windows) and open it by double-clicking on it.
+
+* On the top right, click on `Open Connection`.  
+  
+* Then, select `SFTP (SSH File Transfer Protocol)` in the first dropdown menu.  
+  
+* Enter the server IP address, which you can find on your DigitalOcean homepage.  
+  
+* Enter `root` as Username and the new password you created when you connected to your server over SSH (using Terminal or PuTTY).  
+  
+![ssh into the server](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/cyberduck-1.png)
+<br>
+<br>
+
+* Click `Connect`. You should see the progress at the bottom of the CyberDuck window. At some point, you will be ask to verify the identity of the server you're connecting to. Click `OK`.
+
+![ssh into the server](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/cyberduck-2.png)
+<br>
+<br>
+
+* Once successfully connected, you should see... nothing (we haven't uploaded anything yet!).
+
+* **protip: for less hassle, add your server to the bookmarks, by clicking `Bookmark > New Bookmark`. Enter a nickname for your server, and close the window. Next time you open CyberDuck, you can just click select that bookmark in the Quick Connect dropdown menu!***  
+  
+* Drag and drop the files you want to upload onto the CyberDuck window. Whenever you're uploading files that are already present, you will need to confirm/infirm the overwrite. In our case, we should be uploading something like a `server.js` file and a `public` folder.
+  
+* Done! Now we need to actually run the server script we've uploaded so that we can access our website.
+
+* The last step is to ssh back into our remote server (either via terminal (OSX) or PuTTY (Win)). Once you are logged in, we need to re-install the node modules that we used in our offline development (e.g. Express, request, cheerio, etc.). Look at the first few lines of your `server.js` script and see which modules are required, then run `npm install name-of-module`.
+
+* In order to keep our script running even after we've closed our session, we need to install one more module: [forever](https://www.npmjs.com/package/forever). Furthermore, we want to install it **globally** (that is, available to all scripts on that machine). To do so, type `sudo npm install -g` -you will be prompted to enter your password.
+
+![installing forever](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/ssh-4.png)
+
+* Once forever is successfully installed, we can run our server script by typing `forever start server.js`, which is the everlasting equivalent of `node server.js`. Other useful commands for forever include `forever stop name-of-script.js` to stop a script from running (which you have to do manually, there is no such thing as `CTRL+C`) or `forever list` to see all the scripts running.
+
+* You can now close your SSH session, open your browser, go to the IP address of your server and you should see your website, accessible to all!
 
 ***
 
