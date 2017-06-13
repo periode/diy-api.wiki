@@ -186,6 +186,28 @@ Once you've chosen your new password, you're successfully logged in!
 ### DNS
 
 * So DNS is a way to connect our IP address, what we get from our webhosting service, and an actual website name.
+ It involves absolutely no coding but here are the few steps that you would need to follow in order to have a full-fledged website.
+
+* Assuming we have a server on Digital Ocean, the next step is to purchase a domain name on [NameCheap](https://www.namecheap.com/). We will be using this service for the following steps but the concept behind (nameservers, A Records, CNAME) are consistent across services (e.g. [Google Domains](http://domains.google.com)).
+
+* First, create an account. Once you've done that, you can start searching for the domain that you want (provided that it is available).
+
+* Second, find the particular domain name that you like and purchase it (I recommend whois guard).
+
+* Once you've purchased your domain, go to your dashboard, and find where you can **I CANT FINISH THIS PART BECAUSE I HAVE BEEN LOGGED OUT OF MY FN NAMECHEAP ACCOUNT**
+
+* Go back to DigitalOcean, log in to your account and click on the `Networking` tab at the top.
+
+![digital ocean networking](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/digitalocean_networking.png)
+
+* Add your newly purchased domain name, and you will be prompted to add a new **A Record**. An A Record is basically the link between your domain name and your IP address. Type `@` on the leftmost field -this is your hostname. Using `@` means that any domain under your purchase (e.g. `sites.mysite.com`, `docs.mysite.com`, `admin.mysite.com`) will all redirect to `mysite.com`. On the rightmost side, pick your droplet from the dropdown menu.
+
+![digital ocean networking](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/digitalocean_arecord.png)
+
+* The last minimum step is to set-up our **CNAME records**. CNAME records basically act like aliases so that, if a visitor types in one type of URL, you can catch it and redirect it to wherever you want. The most common is to redirect `www.mysite.com` to `mysite.com`. To do that, we write `www` on the leftmost field and `@` in the rightmost field, then click `Create Record`.
+
+![digital ocean networking](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/digitalocean_cname.png)
+
 
 ***
 
