@@ -1,18 +1,18 @@
 ## How to create your own API
 
 ### Steps
-#### SCRAPING
+#### [1. SCRAPING](#scraping)
 * Running a Node script
 * Serving a webpage
 * Fetching a webpage
 * Parsing content
 
-#### SAVING
+#### [2. SAVING](#saving)
 * Introducing JSON
 * Writing to a file
 * Appending to a file
 
-#### SERVING
+#### [3. SERVING](#serving)
 * Catching an endpoint
 * Parsing a request
 * Sending back the appropriate data
