@@ -204,15 +204,77 @@ Once you've chosen your new password, you're successfully logged in!
 
 ![digital ocean networking](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/digitalocean_arecord.png)
 
-* The last minimum step is to set-up our **CNAME records**. CNAME records basically act like aliases so that, if a visitor types in one type of URL, you can catch it and redirect it to wherever you want. The most common is to redirect `www.mysite.com` to `mysite.com`. To do that, we write `www` on the leftmost field and `@` in the rightmost field, then click `Create Record`.
+* The last minimum step is to set-up our **CNAME records**. CNAME (which stands for *Canonical Name* records basically act like aliases so that, if a visitor types in one type of URL, you can catch it and redirect it to wherever you want. The most common is to redirect `www.mysite.com` to `mysite.com`. To do that, we write `www` on the leftmost field and `@` in the rightmost field, then click `Create Record`.
 
 ![digital ocean networking](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/digitalocean_cname.png)
 
+* As a final note, MX records are used to redirect mail from `name@domainname.tld` to wherever you want (e.g. your private email).
 
 ***
 
 ### Using databases
 
+* Now that, in [the first section](https://github.com/pierredepaz/diy-api/wiki/OFFLINE-API) of this workshop, we've dealt with saving data by directly writing JSON files, we are now going to look at a more robust database solution, called [mongoose](http://mongoosejs.com/). Since mongoose is a Node implementation of MongoDB, you will need to [install MongoDB](https://www.mongodb.com/download-center#community).
+
+* The first step, as usual is to `npm install mongoose`, and to `var mongoose = require('mongoose');`
+
+* We are now going to open a connection to our database, which sits in a computer. In our case, our script and our database are in the same computer, and let's assume we want to call our database `my_library`. We would then write:
+```
+mongoose.connect('http://localhost/my_library);
+
+var my_database = mongoose.connection;
+
+my_database.on('open', function(){
+    console.log('we have successfully connected to our database!');
+    
+    // this is where we will write all of our code related to Schemas (see below)
+});
+```
+
+* Now that we've opened a connection to our database, we need to tell it what kind of content it is going to store. These "templates" are called **Schemas**. Writing a Schema looks like that:
+```
+var bookSchema = new mongoose.Schema({
+    title: String,
+    author: String,
+    synopsis: String
+});
+```
+
+* Mongoose now knows what to expect, so if we want to use that template to get ready to store data, we need to turn that Schema into a Model. Think of a Model as a specific instance of the more abstract Schema:
+```
+var Book;
+
+Book = mongoose.Model('Book', bookSchema);
+```
+
+* We can then create specific variables of the `Book` datatype.
+```
+var emma = new Book({
+    title: 'Madame Bovary',
+    author: 'Gustave Flaubert',
+    synopsis: 'What happens when you take fiction too seriously'
+});
+```
+
+* If we want to save that particular instance of our Book Schema into our database, we simply need to call the `save()` function that is built-in the Model:
+```
+emma.save(function(error, emma){
+    console.log('saved successfully!');
+});
+```
+
+* Mongoose has a very powerful search functionality, but the easiest is the `find()` function of the Model. By calling `find()` on a Model, we get in return an array of objects representing all of the Models in the current database.
+```
+Book.find(function(error, all_books){
+    // you can do whatever you want with all_books
+    // for example, loop through them
+    for(var i = 0; i < all_books.length; i++){
+        console.log(all_books[i]);
+    };
+});
+```
+
+* You now know the basic functionality of creating, saving and retrieving elements of a database using mongoose/MongoDB!
 
 ***
 
