@@ -185,6 +185,7 @@ Once you've chosen your new password, you're successfully logged in!
 
 ### DNS
 
+* So DNS is a way to connect our IP address, what we get from our webhosting service, and an actual website name.
 
 ***
 
@@ -194,3 +195,49 @@ Once you've chosen your new password, you're successfully logged in!
 ***
 
 ### Using templates
+
+* Templates are a great way to deal with the problem of having similar webpages with different content inside of it (think of user profiles on a webpage, or different threads on the same forum, etc.). In any case, these involve  *one template* and *multiple pieces of content*.
+
+* The way this works in Node is by installing a **templating engine** through `npm`. The one we will use here is [PugJS](https://pugjs.org) (formerly known as Jade). To install it, type `npm install pug`.
+
+* Before going directly into the code, let's start by going into our `public` folder (remember: this is where all of our content that is served lives). Create a `views` folder and, inside that folder, create a file called `index.pug`. `index.pug` should look like this:
+```
+html
+    head
+        title my template!
+    body
+        h1 my templated title!
+        p my templated paragraph
+```
+
+* Notice that looks very similar to HTML. That is because, what a templating engine does in part is to create, in the end, an HTML file, so the syntax needs to look similar for the sanity of the people who write them :)
+
+* Once we have that, in order to use it in our code, we **first** need to require it: `var pug = require('pug');`. **Then** we need to tell Express to use that specific templating engine, with `app.set('view engine', 'pug');`. **Finally**, we need to tell Express where are all of our templates, with `app.set('views', __dirname +'/public/views');`
+
+* Now that we've done all of this set-up work, we can then respond to any http request by writing `response.render('index');` (assuming that we indeed create a file like [this one](https://github.com/pierredepaz/diy-api/blob/master/04_serving_pt2/public_c/views/index.pug) inside `/public/views`). This will compile your `.pug` file into a `.html` file and send it back to the user.
+
+* Templating becomes powerful when you realize that you can also write something like this (assuming we have a `custom.pug` file like [this one](https://github.com/pierredepaz/diy-api/blob/master/04_serving_pt2/public_c/views/custom.pug)):
+
+**custom.pug**
+```
+html
+        head
+                title Template Example
+
+        body
+                h1 templated version of "hey there"
+                p specifically tailored to #{name}.
+                p who is currently in a #{state} state.
+```
+
+**server.js**
+```
+var current_user = {
+    'name': "pierre",
+    'state': "happy"
+};
+
+response.render('custom', current_user);
+```
+
+* What this does is that it looks for any variables in the template, things that are written like `#{name}` or `#{state}` and then replaces those values by the values of the data that we've passed at the same time in the response (in our case, those values are 'Pierre' and 'happy'). We could absolutely pass it a different data, which would generate a new HTML page, without actually having to re-write ALL of the HTML.
