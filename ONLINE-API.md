@@ -3,7 +3,7 @@
 ### Steps
 
 * [Serving a webpage](#serving-a-webpage)
-* [Getting online - webhosting](#digital-ocean)
+* [Getting online - webhosting](#webhosting)
 * [Getting online - SSH](#ssh)
 * [Getting online - FTP](#ftp)
 * [Getting online - DNS](#dns)
@@ -13,6 +13,8 @@
 ***
 
 ### Serving a webpage
+
+([go to top](#steps))
 
 * Express, the framework we are using, allows us to send back some content to the user by using the `response` object. So far we've only look at `response.send()`, which allows us to just send text back, and `response.json()`, which allows us to send back some JSON data. If we were really crazy, we could write all of our HTML code through `response.send('<html>......</html>')`, but thankfully Express provides us with an easier function to send a file.
 
@@ -32,6 +34,8 @@ app.use(express.static(__dirname + '/public'));
 ***
 
 ### Webhosting
+
+([go to top](#steps))
 
 * Webhosting basically consists in renting out server space from some company (in which server space means 'an empty computer connected to the internet somewhere'. In our case, we will rent a server from Digital Ocean. Go to [Digital Ocean](https://digitalocean.com). Once you've logged in, on the top right, click `Create Droplet`.
 
@@ -72,7 +76,9 @@ app.use(express.static(__dirname + '/public'));
 
 ***
 
-### SSH
+### SSH 
+
+([go to top](#steps))
 
 #### for OSX/UNIX
 
@@ -141,6 +147,8 @@ Once you've chosen your new password, you're successfully logged in!
 
 ### FTP
 
+([go to top](#steps))
+
 * Start by downloading [CyberDuck](https://cyberduck.io). CyberDuck is an FTP (File Transfer Protocol) client. It will allow us to upload and download files to our newly created droplet.
 
 * Once CyberDuck is downloaded, install it (Windows) and open it by double-clicking on it.
@@ -185,18 +193,25 @@ Once you've chosen your new password, you're successfully logged in!
 
 ### DNS
 
+([go to top](#steps))
+
 * So DNS is a way to connect our IP address, what we get from our webhosting service, and an actual website name.
  It involves absolutely no coding but here are the few steps that you would need to follow in order to have a full-fledged website.
 
-* Assuming we have a server on Digital Ocean, the next step is to purchase a domain name on [NameCheap](https://www.namecheap.com/). We will be using this service for the following steps but the concept behind (nameservers, A Records, CNAME) are consistent across services (e.g. [Google Domains](http://domains.google.com)).
+* Assuming we have a server on Digital Ocean, the next step is to purchase a domain name on a Registrar.
+ In this case, I will choose [NameCheap](https://www.namecheap.com/), and will be using this service for the following steps but the concept behind it all (name servers, A Records, CNAME) are consistent across services (e.g. [Google Domains](http://domains.google.com)).
 
 * First, create an account. Once you've done that, you can start searching for the domain that you want (provided that it is available).
 
 * Second, find the particular domain name that you like and purchase it (I recommend whois guard).
 
-* Once you've purchased your domain, go to your dashboard, and find where you can **I CANT FINISH THIS PART BECAUSE I HAVE BEEN LOGGED OUT OF MY FN NAMECHEAP ACCOUNT**
+* Once you've purchased your domain, go to your dashboard, and click on the `MANAGE` button next to your newly acquired domain.
 
-* Go back to DigitalOcean, log in to your account and click on the `Networking` tab at the top.
+* The only thing that you need to change here are the *Domain Name Servers*. What we're doing is telling our Registrar (here, Namecheap) that, whenever a visitor requests our URL, we should redirect them to those specific servers, because they're the ones who actually know what is the real IP address of our machine. To that end, we will tell them to go and point to Digital Ocean's name servers.
+
+![digital ocean networking](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/registrar_nameservers.png)
+
+* That's it for our Registrar! Go back to our webhost (Digital Ocean), log in to your account and click on the `Networking` tab at the top.
 
 ![digital ocean networking](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/digitalocean_networking.png)
 
@@ -208,11 +223,13 @@ Once you've chosen your new password, you're successfully logged in!
 
 ![digital ocean networking](https://github.com/pierredepaz/diy-api/blob/master/wiki_assets/digitalocean_cname.png)
 
-* As a final note, MX records are used to redirect mail from `name@domainname.tld` to wherever you want (e.g. your private email).
+* (As a final note, MX records are used to redirect mail from `name@domainname.tld` to wherever you want -e.g. your private email).
 
 ***
 
 ### Using databases
+
+([go to top](#steps))
 
 * Now that, in [the first section](https://github.com/pierredepaz/diy-api/wiki/OFFLINE-API) of this workshop, we've dealt with saving data by directly writing JSON files, we are now going to look at a more robust database solution, called [mongoose](http://mongoosejs.com/). Since mongoose is a Node implementation of MongoDB, you will need to [install MongoDB](https://www.mongodb.com/download-center#community).
 
@@ -279,6 +296,8 @@ Book.find(function(error, all_books){
 ***
 
 ### Using templates
+
+([go to top](#steps))
 
 * Templates are a great way to deal with the problem of having similar webpages with different content inside of it (think of user profiles on a webpage, or different threads on the same forum, etc.). In any case, these involve  *one template* and *multiple pieces of content*.
 
